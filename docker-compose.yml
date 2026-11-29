@@ -1,0 +1,13 @@
+services:
+  dead-shift:
+    image: nginx:alpine
+    container_name: dead-shift
+    restart: unless-stopped
+
+    ports:
+      - "8082:80"
+
+    volumes:
+      - ./index.html:/usr/share/nginx/html/index.html:ro
+      - ./apple-touch-icon.png:/usr/share/nginx/html/apple-touch-icon.png:ro
+      - ./Deadshifticon.ico:/usr/share/nginx/html/Deadshifticon.ico:ro
